@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#090d18" />
+  <title>Faceflow AI — Local Vision Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar"><a class="brand" href="#"><span class="brand-icon">◉</span><span>faceflow<span class="brand-ai">.ai</span></span></a><div class="top-meta"><span class="privacy"><i></i> LOCAL PROCESSING</span><a class="doc-link" href="README.html">Project guide ↗</a></div></header>
+    <main>
+      <section class="intro"><div class="eyebrow"><span class="pulse"></span> COMPUTER VISION / PLAYGROUND</div><h1>See what your camera<br /><em>sees.</em></h1><p>Real-time face detection with optional, consent-based identity matching. Your video never leaves this device.</p></section>
+      <section class="workspace">
+        <div class="stage-card"><div class="stage-head"><div><span class="section-label">LIVE VIEW</span><span class="stage-sub">Camera stream · processed locally</span></div><div class="live-state"><span class="state-dot"></span><span id="stateText">STANDBY</span></div></div>
+          <div class="viewport" id="viewport"><video id="video" autoplay muted playsinline></video><canvas id="overlay"></canvas><div class="placeholder" id="placeholder"><div class="camera-glyph">⌾</div><strong>Your vision workspace</strong><span>Start your camera to begin real-time detection</span></div><div class="scanline"></div><div class="view-badge" id="viewBadge">NO CAMERA</div></div>
+          <div class="stage-controls"><button class="button primary" id="startBtn"><span>▶</span> Start camera</button><button class="button" id="stopBtn" disabled>■ Stop</button><button class="button clear-button" id="demoBtn">Try sample mode <span>↗</span></button></div>
+          <div class="notice"><span>✳</span><span><b>Privacy by design</b> — camera frames and face descriptors stay in this browser tab. No cloud upload, no tracking.</span></div>
+        </div>
+        <aside class="side-column"><section class="panel"><div class="panel-title"><span class="section-label">SESSION METRICS</span><span class="live-label">● LIVE</span></div><div class="metrics"><div class="metric"><span>Faces detected</span><b id="faceCount">—</b></div><div class="metric"><span>Frame rate</span><b id="fps">— <small>FPS</small></b></div><div class="metric"><span>Inference</span><b id="latency">— <small>MS</small></b></div></div></section>
+          <section class="panel roster-panel"><div class="panel-title"><span class="section-label">SESSION ROSTER</span><span class="roster-count" id="rosterCount">0 / 8</span></div><p class="panel-copy">Enroll only people who have agreed to participate. Descriptors are held in memory for this session.</p><div class="enroll-row"><input id="nameInput" maxlength="24" placeholder="Participant name" aria-label="Participant name" /><button class="button enroll-button" id="enrollBtn" disabled>＋ Enroll</button></div><div class="roster" id="roster"><div class="empty-roster">No participants enrolled</div></div><button class="text-button" id="clearBtn" disabled>Clear session roster</button></section>
+          <section class="panel status-panel"><div class="panel-title"><span class="section-label">SYSTEM STATUS</span><span class="status-pill" id="modelStatus">MODEL PENDING</span></div><div class="status-line"><span class="status-indicator"></span><span id="statusText">Load models to enable detection.</span></div><div class="mode-switch"><span>Detection threshold</span><span id="thresholdText">0.52</span></div><input id="threshold" type="range" min="0.35" max="0.72" step="0.01" value="0.52" /></section>
+        </aside>
+      </section>
+      <footer><span>FACEFLOW AI <b>·</b> LOCAL VISION STUDIO</span><span>Built for responsible experimentation <b>✳</b></span></footer>
+    </main>
+  </div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
