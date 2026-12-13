@@ -3,6 +3,12 @@
 An interactive, local-first browser demo for real-time face detection and **opt-in** matching against a short-lived session roster. Face descriptors stay in page memory and are discarded when the tab closes or the roster is cleared.
 
 > Use only with informed consent. This is an educational prototype, not an authentication or access-control system. Similarity matching can be wrong and performance varies with lighting, camera quality, and demographics.
+>
+> - <img
+  src="https://github.com/MohammedGhouse-MGIT/face-recognition/blob/main/Faceflow%20AI%20%E2%80%94%20Local%20Vision%20Studio%20-%20Google%20Chrome%2012_12_2026%201_28_20%20PM.png?raw=true"
+  alt="Faceflow AI Local Vision Studio preview"
+  width="100%"
+/>
 
 ## Features
 
@@ -12,6 +18,7 @@ An interactive, local-first browser demo for real-time face detection and **opt-
 - Eight-person session roster with per-person remove and clear-all controls.
 - Sample mode for exploring the interface without a camera (UI preview only; it does not synthesize detections).
 - No application backend, analytics, or image uploads. The model files load from jsDelivr on first use; after they load, inference is local.
+
 
 ## Requirements
 
